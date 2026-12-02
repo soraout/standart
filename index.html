@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172331">
+<title>Sales Playbook — Скрипты менеджера</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#172331;--muted:#758293;--line:#e6eaf0;--paper:#f5f7fa;--white:#fff;--blue:#315d83;--blue-soft:#edf4fa;--green:#18845b;--green-bg:#e9f6ef;--red:#b64b4b;--red-bg:#fbefef;--amber:#9a6a17;--amber-bg:#fbf4e6;--shadow:0 10px 30px rgba(24,39,56,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}button,input{font:inherit}button{cursor:pointer}
+.top{height:68px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1440px)/2));position:sticky;top:0;z-index:10}
+.brand{display:flex;gap:12px;align-items:center;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.08em;font-size:13px}.brandmark{width:30px;height:30px;border:1px solid #718398;border-radius:9px;display:grid;place-items:center;font-size:12px}.topmeta{font-size:12px;color:#aeb9c5}
+.layout{max-width:1440px;margin:auto;padding:28px 24px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px}
+.sidebar{position:sticky;top:94px;align-self:start;max-height:calc(100vh - 118px);overflow:auto}.sidehead{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:4px 0 14px 10px}
+.nav{display:flex;flex-direction:column;gap:5px}.navbtn{border:0;background:transparent;text-align:left;padding:13px 12px;border-radius:12px;color:#455365;display:flex;gap:12px;align-items:flex-start;transition:.15s}.navbtn:hover{background:#eaf0f5}.navbtn.active{background:#e6eef5;color:#183b59}.navnum{font-size:11px;font-weight:700;color:#8a98a7;padding-top:2px;min-width:20px}.navtitle{font-weight:600;font-size:13px;line-height:1.35}.navcount{display:block;color:#8a96a4;font-size:11px;font-weight:400;margin-top:4px}
+.content{min-width:0}.hero{background:var(--ink);color:white;border-radius:18px;padding:27px 30px;margin-bottom:22px;box-shadow:var(--shadow)}.eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#9eb0c2;font-weight:700}.hero h1{font:800 clamp(25px,3vw,34px)/1.15 Manrope,sans-serif;margin:9px 0 7px}.hero p{margin:0;color:#b9c5d0;font-size:13px}
+.searchwrap{margin-top:22px;position:relative}.searchwrap input{width:100%;border:1px solid #536274;background:#263646;color:white;border-radius:11px;padding:14px 16px 14px 43px;outline:none}.searchwrap input::placeholder{color:#a7b3bf}.searchwrap input:focus{border-color:#a9c5df;box-shadow:0 0 0 3px #ffffff18}.searchicon{position:absolute;left:15px;top:13px;color:#a7b3bf}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 17px}.sectiontitle{font:800 22px Manrope,sans-serif}.resultcount{font-size:12px;color:var(--muted)}
+.group{margin-bottom:14px;border:1px solid var(--line);background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 3px 12px rgba(20,35,50,.025)}.grouphead{padding:18px 20px;display:flex;justify-content:space-between;gap:15px;align-items:flex-start;cursor:pointer}.grouphead:hover{background:#fbfcfd}.groupid{font-size:11px;color:var(--blue);font-weight:700;letter-spacing:.06em;margin-bottom:5px}.grouptitle{font:700 16px/1.35 Manrope,sans-serif}.groupaction{font-size:13px;color:#596777;line-height:1.55;margin-top:8px;max-width:900px}.chev{color:#91a0ae;transition:transform .2s;margin-top:4px}.group.closed .chev{transform:rotate(-90deg)}.groupbody{border-top:1px solid var(--line);padding:4px 20px 17px}.phrase{padding:14px 0;border-bottom:1px solid #edf0f3}.phrase:last-child{border-bottom:0}.phrasehead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.phrase-text{font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;flex:1}.phrase-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}.score{font-size:11px;font-weight:700;border-radius:6px;padding:4px 7px;white-space:nowrap}.score.negative{color:var(--red);background:var(--red-bg)}.score.positive{color:var(--green);background:var(--green-bg)}.copy{border:1px solid var(--line);background:#fff;color:#6b7887;border-radius:7px;padding:5px 7px;font-size:11px}.copy:hover{background:var(--blue-soft);color:var(--blue);border-color:#cbd9e5}.copy.done{color:var(--green);border-color:#b9e1cc}.subnote{font-size:12px;color:#758293;margin:8px 0 0;line-height:1.5}.empty{padding:38px;text-align:center;color:var(--muted);background:#fff;border:1px dashed #d6dee6;border-radius:14px}.hidden{display:none!important}.mobilebar{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr;padding:16px;gap:16px}.sidebar{position:relative;top:auto;max-height:none;overflow:visible}.nav{display:flex;flex-direction:row;overflow-x:auto;padding-bottom:5px}.navbtn{min-width:175px;background:#fff;border:1px solid var(--line)}.navbtn.active{background:#e6eef5;border-color:#cbd9e5}.sidehead{margin-left:2px}.hero{padding:23px 20px}.grouphead{padding:16px}.groupbody{padding:2px 16px 12px}}
+@media(max-width:540px){.top{height:58px;padding:0 16px}.topmeta{display:none}.layout{padding:13px}.hero{border-radius:14px}.toolbar{align-items:flex-start;flex-direction:column}.sectiontitle{font-size:20px}.grouphead{gap:9px}.grouptitle{font-size:14px}.groupaction{font-size:12px}.phrasehead{display:block}.phrase-tools{justify-content:flex-end;margin-top:8px}.phrase-text{font-size:14px}.navbtn{min-width:158px;padding:11px}.navtitle{font-size:12px}}
+</style></head>
+<body>
+<header class="top"><div class="brand"><div class="brandmark">SP</div> SALES PLAYBOOK</div><div class="topmeta">РАБОЧИЙ СПРАВОЧНИК · МЕНЕДЖЕР ПО ПРОДАЖАМ</div></header>
+<div class="layout">
+<aside class="sidebar"><div class="sidehead">Этапы продаж</div><nav class="nav" id="nav"></nav></aside>
+<main class="content">
+<section class="hero"><div class="eyebrow">Инструмент ежедневной работы</div><h1>Рабочие скрипты</h1><p>Быстрый доступ к этапам, действиям и речевым формулировкам</p><div class="searchwrap"><span class="searchicon">⌕</span><input id="search" type="search" placeholder="Найти этап, действие или фразу..." autocomplete="off"></div></section>
+<div class="toolbar"><div class="sectiontitle" id="currentTitle">Вступление в контакт</div><div class="resultcount" id="count"></div></div>
+<div id="items"></div>
+</main></div>
+<script>
+const $=s=>document.querySelector(s);
+let data, active=0, query='';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function splitPhrases(text){
+  if(!text) return [];
+  // Keep the original text; split only at the boundaries of quoted formulations.
+  const matches=[...text.matchAll(/«[\s\S]*?»/g)];
+  if(!matches.length) return [text];
+  const out=[]; let cursor=0;
+  for(const m of matches){if(text.slice(cursor,m.index).trim())out.push(text.slice(cursor,m.index).trim());out.push(m[0]);cursor=m.index+m[0].length;}
+  if(text.slice(cursor).trim())out.push(text.slice(cursor).trim());
+  return out;
+}
+function renderNav(){
+ $('#nav').innerHTML=data.sections.map((s,i)=>`<button class="navbtn ${i===active?'active':''}" data-i="${i}"><span class="navnum">${s.number==='!'?'!':String(s.number).padStart(2,'0')}</span><span class="navtitle">${esc(s.title)}<span class="navcount">${s.items.length} блоков</span></span></button>`).join('');
+ document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>{active=+b.dataset.i;query='';$('#search').value='';render();});
+}
+function scoreTag(score){
+ if(!score)return '';
+ const n=Number(score);const cls=n>0?'positive':'negative';
+ return `<span class="score ${cls}" title="Оценка">${esc(score.replace('-', '−').replace('+','+'))}</span>`;
+}
+function render(){
+ renderNav();
+ const section=data.sections[active];$('#currentTitle').textContent=query?'Результаты поиска':section.title;
+ let rows=[];
+ data.sections.forEach((s,si)=>s.items.forEach((it,ii)=>rows.push({...it,section:s,si,ii})));
+ if(query){
+  const q=query.toLocaleLowerCase('ru');
+  rows=rows.filter(it=>[it.code,it.title,it.action,it.phrase_text,it.section.title].join(' ').toLocaleLowerCase('ru').includes(q));
+ }else rows=rows.filter(it=>it.si===active);
+ $('#count').textContent=query?`Найдено блоков: ${rows.length}`:`${section.items.length} блоков`;
+ if(!rows.length){$('#items').innerHTML='<div class="empty">Ничего не найдено. Попробуйте изменить запрос.</div>';return;}
+ $('#items').innerHTML=rows.map((it,index)=>{
+  const phrases=splitPhrases(it.phrase_text);
+  const title=it.title||'Продолжение действия';
+  const code=it.code?`<div class="groupid">${esc(it.code)}${query?' · '+esc(it.section.title):''}</div>`:'';
+  const action=it.action?`<div class="groupaction">${esc(it.action)}</div>`:'';
+  const body=phrases.map((p,j)=>`<div class="phrase"><div class="phrasehead"><div class="phrase-text">${esc(p)}</div><div class="phrase-tools">${scoreTag(it.score)}<button class="copy" data-copy="${encodeURIComponent(p)}">Копировать</button></div></div></div>`).join('');
+  return `<article class="group"><div class="grouphead"><div>${code}<div class="grouptitle">${esc(title)}</div>${action}</div><span class="chev">⌄</span></div><div class="groupbody">${body||'<div class="subnote">В исходном документе речевая формулировка не указана.</div>'}</div></article>`;
+ }).join('');
+ document.querySelectorAll('.grouphead').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('closed'));
+ document.querySelectorAll('.copy').forEach(b=>b.onclick=async e=>{e.stopPropagation();const t=decodeURIComponent(b.dataset.copy);try{await navigator.clipboard.writeText(t);b.textContent='Скопировано';b.classList.add('done');setTimeout(()=>{b.textContent='Копировать';b.classList.remove('done')},1300)}catch{b.textContent='Не удалось';}});
+}
+fetch('./data.json').then(r=>r.json()).then(d=>{data=d;render();}).catch(()=>{$('#items').innerHTML='<div class="empty">Не удалось загрузить data.json. Проверьте, что файл опубликован вместе с index.html.</div>';});
+$('#search').addEventListener('input',e=>{query=e.target.value.trim();render();});
+</script></body></html>
